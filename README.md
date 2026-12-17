@@ -20,35 +20,6 @@
 
 </p>
 
----
-
-# 📊 LeetCode Statistics
-<!-- LEETCODE-STATS-START -->
-<p align="center">
-
-<a href="https://leetcode.com/u/Srimathi_Ajaykumar/">
-
-<img src="https://img.shields.io/badge/LeetCode-Sri--mathi-FFA116?style=for-the-badge&logo=leetcode&logoColor=white"/>
-
-</a>
-
-</p>
-
-<p align="center">
-
-<img src="https://leetcard.jacoblin.cool/Sri-mathi?theme=dark&font=Karma&ext=heatmap&updated=2026-12-17"/>
-
-</p>
-
-<p align="center">
-
-<b>✅ Total Solved: 13</b> &nbsp;|&nbsp; 🟢 Easy: 11 &nbsp;|&nbsp; 🟡 Medium: 2 &nbsp;|&nbsp; 🔴 Hard: 3
-
-</p>
-
-> 📌 Auto-updated daily. Last updated: 2026-12-17 (UTC)
-<!-- LEETCODE-STATS-END -->
----
 
 # 🔥 GitHub Contribution Streak
 
