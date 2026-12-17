@@ -24,23 +24,19 @@
 
 # 📊 LeetCode Statistics
 <!-- LEETCODE-STATS-START -->
-<p align="center">
+## 📊 Live LeetCode Statistics
 
-<a href="https://leetcode.com/u/Sri-mathi/">
+| Category | Problems Solved |
+|---|---:|
+| 🟢 Easy | 11 |
+| 🟡 Medium | 2 |
+| 🔴 Hard | 0 |
+| **Total** | **13** |
 
-<img src="https://img.shields.io/badge/LeetCode-Sri--mathi-FFA116?style=for-the-badge&logo=leetcode&logoColor=white"/>
+Last updated: 2026-12-17 04:20 UTC
 
-</a>
+[View my LeetCode Profile](https://leetcode.com/u/Sri-mathi/)
 
-</p>
-
-<p align="center">
-
-<img src="https://leetcard.jacoblin.cool/Sri-mathi?theme=dark&font=Karma&ext=heatmap"/>
-
-</p>
-
-> 📌 The LeetCode card above displays my current public LeetCode statistics.
 <!-- LEETCODE-STATS-END -->
 ---
 
