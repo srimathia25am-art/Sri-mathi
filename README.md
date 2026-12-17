@@ -26,7 +26,7 @@
 <!-- LEETCODE-STATS-START -->
 <p align="center">
 
-<a href="https://leetcode.com/u/Sri-mathi/">
+<a href="https://leetcode.com/u/Srimathi_Ajaykumar/">
 
 <img src="https://img.shields.io/badge/LeetCode-Sri--mathi-FFA116?style=for-the-badge&logo=leetcode&logoColor=white"/>
 
