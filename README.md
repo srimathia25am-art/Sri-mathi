@@ -42,7 +42,7 @@
 
 <p align="center">
 
-<b>✅ Total Solved: 13</b> &nbsp;|&nbsp; 🟢 Easy: 11 &nbsp;|&nbsp; 🟡 Medium: 2 &nbsp;|&nbsp; 🔴 Hard: 0
+<b>✅ Total Solved: 13</b> &nbsp;|&nbsp; 🟢 Easy: 11 &nbsp;|&nbsp; 🟡 Medium: 2 &nbsp;|&nbsp; 🔴 Hard: 3
 
 </p>
 
