@@ -23,7 +23,7 @@
 ---
 
 # 📊 LeetCode Statistics
-
+<!-- LEETCODE-STATS-START -->
 <p align="center">
 
 <a href="https://leetcode.com/u/Sri-mathi/">
@@ -41,7 +41,7 @@
 </p>
 
 > 📌 The LeetCode card above displays my current public LeetCode statistics.
-
+<!-- LEETCODE-STATS-END -->
 ---
 
 # 🔥 GitHub Contribution Streak
