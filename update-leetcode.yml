@@ -1,0 +1,75 @@
+name: Update LeetCode stats
+
+on:
+  schedule:
+    - cron: "30 18 * * *"   # 00:00 IST every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Update README
+        run: |
+          python - <<'EOF'
+          import re, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import requests
+
+          USERNAME = "Sri-mathi"
+          QUERY = """
+          query userStats($username: String!) {
+            matchedUser(username: $username) {
+              submitStatsGlobal { acSubmissionNum { difficulty count } }
+            }
+          }
+          """
+          r = requests.post(
+              "https://leetcode.com/graphql",
+              json={"query": QUERY, "variables": {"username": USERNAME}},
+              headers={"Content-Type": "application/json", "Referer": "https://leetcode.com"},
+              timeout=30,
+          )
+          r.raise_for_status()
+          user = r.json()["data"]["matchedUser"]
+          if user is None:
+              sys.exit("User not found")
+          c = {x["difficulty"]: x["count"] for x in user["submitStatsGlobal"]["acSubmissionNum"]}
+          stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          block = f"""<!-- LEETCODE-STATS-START -->
+          <p align="center">
+
+          <a href="https://leetcode.com/u/{USERNAME}/">
+
+          <img src="https://img.shields.io/badge/LeetCode-Sri--mathi-FFA116?style=for-the-badge&logo=leetcode&logoColor=white"/>
+
+          </a>
+
+          </p>
+
+          <p align="center">
+
+          <img src="https://leetcard.jacoblin.cool/{USERNAME}?theme=dark&font=Karma&ext=heatmap&updated={stamp}"/>
+
+          </p>
+
+          <p align="center">
+
+          <b>✅ Total Solved: {c.get('All', 0)}</b> &nbsp;|&nbsp; 🟢 Easy: {c.get('Easy', 0)} &nbsp;|&nbsp; 🟡 Medium: {c.get('Medium', 0)} &nbsp;|&nbsp; 🔴 Hard: {c.get('Hard', 0)}
+
+          </p>
+
+          > 📌 Auto-updated daily. Last updated: {stamp} (UTC)
