@@ -24,16 +24,6 @@
 
 # 📊 LeetCode Statistics
 <!-- LEETCODE-STATS-START -->
-## 📊 Live LeetCode Statistics
-
-| Category | Problems Solved |
-|---|---:|
-| 🟢 Easy | 11 |
-| 🟡 Medium | 2 |
-| 🔴 Hard | 0 |
-| **Total** | **13** |
-
-Last updated: 2026-12-17 06:15 UTC
 
 [View my LeetCode Profile](https://leetcode.com/u/Sri-mathi/)
 
