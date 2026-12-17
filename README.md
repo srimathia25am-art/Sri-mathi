@@ -20,15 +20,6 @@
 
 </p>
 
-
-# 🔥 GitHub Contribution Streak
-
-<p align="center">
-
-<img src="https://streak-stats.demolab.com?user=srimathia25am-art&theme=tokyonight&hide_border=true"/>
-
-</p>
-
 > 🔥 This shows my GitHub contribution streak based on my GitHub activity.
 
 ---
