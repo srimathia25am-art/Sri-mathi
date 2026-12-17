@@ -1,0 +1,130 @@
+
+name: LeetCode Daily Update
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Update LeetCode statistics
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          import datetime
+
+          username = "Sri-mathi"
+
+          query = """
+          query getUserProfile($username: String!) {
+            matchedUser(username: $username) {
+              submitStats {
+                acSubmissionNum {
+                  difficulty
+                  count
+                  submissions
+                }
+              }
+            }
+          }
+          """
+
+          data = json.dumps({
+              "query": query,
+              "variables": {"username": username}
+          }).encode()
+
+          req = urllib.request.Request(
+              "https://leetcode.com/graphql",
+              data=data,
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "Mozilla/5.0"
+              }
+          )
+
+          with urllib.request.urlopen(req, timeout=30) as response:
+              result = json.loads(response.read())
+
+          user = result["data"]["matchedUser"]
+
+          if user is None:
+              raise Exception("LeetCode username not found")
+
+          stats = user["submitStats"]["acSubmissionNum"]
+
+          counts = {
+              item["difficulty"]: item["count"]
+              for item in stats
+          }
+
+          total = counts.get("All", 0)
+          easy = counts.get("Easy", 0)
+          medium = counts.get("Medium", 0)
+          hard = counts.get("Hard", 0)
+
+          updated = datetime.datetime.now(
+              datetime.timezone.utc
+          ).strftime("%Y-%m-%d %H:%M UTC")
+
+          block = f"""<!-- LEETCODE-STATS-START -->
+          ## 📊 Live LeetCode Statistics
+
+          | Category | Problems Solved |
+          |---|---:|
+          | 🟢 Easy | {easy} |
+          | 🟡 Medium | {medium} |
+          | 🔴 Hard | {hard} |
+          | **Total** | **{total}** |
+
+          Last updated: {updated}
+
+          [View my LeetCode Profile](https://leetcode.com/u/{username}/)
+
+          <!-- LEETCODE-STATS-END -->"""
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
+
+          start = "<!-- LEETCODE-STATS-START -->"
+          end = "<!-- LEETCODE-STATS-END -->"
+
+          if start not in readme or end not in readme:
+              raise Exception("Add the statistics markers to README.md first")
+
+          before = readme.split(start)[0]
+          after = readme.split(end, 1)[1]
+
+          updated_readme = before + block + after
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(updated_readme)
+
+          print("LeetCode statistics updated successfully!")
+          print("Total:", total)
+          PY
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || git commit -m "Update LeetCode statistics"
+          git push
+
